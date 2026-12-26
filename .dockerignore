@@ -1,0 +1,6 @@
+**/__pycache__
+**/target
+**/.idea
+**/*.iml
+**/rag_index.json
+PersonalExpenseTracker/Data

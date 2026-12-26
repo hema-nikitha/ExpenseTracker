@@ -1,0 +1,29 @@
+# Personal data: never upload
+**/Data/
+*.ser
+users.txt
+expenses*.txt
+backup.txt
+auto_backup.txt
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Build output
+**/target/
+**/out/
+
+# IDE files
+**/.idea/
+*.iml
+
+# Python
+**/__pycache__/
+**/.venv/
+**/venv/
+rag_index.json
+
+# Old copies
+*.bak
+*.bak2

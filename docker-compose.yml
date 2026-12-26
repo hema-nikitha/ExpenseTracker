@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./ExpenseTrackerApi
+    image: expense-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./PersonalExpenseTracker/Data:/data
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-your-own-long-secret-key-123456}
+
+  web:
+    build:
+      context: .
+      dockerfile: ExpenseTrackerStreamlit/Dockerfile
+    image: expense-web
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
