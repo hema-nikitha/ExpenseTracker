@@ -53,11 +53,42 @@ jobs:
       - name: Check Python code compiles
         run: python -m compileall -q ExpenseTrackerStreamlit ExpenseTrackerAI
 
-  # 4. Docker: build both images, only if the 3 checks above passed
-  docker-build:
+  # 4. Docker (CI + CD): build both images, only if the 3 checks above passed.
+  #    On a push to main, also upload them to GitHub's image store (ghcr.io). That is the "CD" part.
+  docker:
     runs-on: ubuntu-latest
     needs: [ api-tests, console-build, python-check ]
+    permissions:
+      contents: read
+      packages: write          # lets this job upload images to ghcr.io
+    env:
+      PUSH: ${{ github.event_name == 'push' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build Docker images
-        run: docker compose build
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (and push) the API image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./ExpenseTrackerApi
+          push: ${{ env.PUSH }}
+          tags: |
+            ghcr.io/hema-nikitha/expense-api:latest
+            ghcr.io/hema-nikitha/expense-api:${{ github.sha }}
+
+      - name: Build (and push) the website + AI image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ExpenseTrackerStreamlit/Dockerfile
+          push: ${{ env.PUSH }}
+          tags: |
+            ghcr.io/hema-nikitha/expense-web:latest
+            ghcr.io/hema-nikitha/expense-web:${{ github.sha }}

@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: api
-          image: expense-api:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/hema-nikitha/expense-api:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:

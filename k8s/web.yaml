@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: web
-          image: expense-web:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/hema-nikitha/expense-web:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8501
           readinessProbe:
